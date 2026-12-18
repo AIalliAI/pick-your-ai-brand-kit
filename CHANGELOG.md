@@ -9,6 +9,10 @@ All notable changes to the brand kit. Versions follow semantic versioning: patch
 - `scripts/enforce_rollout.py`: dry-run-by-default readiness report for moving each adopting repository from warn to enforce mode under decision 0005 (30 days in warn mode, adoption issue closed, no errors in enforce mode). It can open "switch to enforce" pull requests and then add `brand-check` as a required check to public repositories' rulesets ([#22](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/issues/22)).
 - `universal-asset-discovery` in `adopters.json`: its dashboard vendors `tokens.css` and `fonts.css`, so releases open pin-bump pull requests there too.
 
+### Fixed
+
+- `scripts/vendor.py`: contain kit source paths resolved from vendored file headers within the kit root and reject traversal, absolute paths, and symlinked components ([#47](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/pull/47)).
+
 ## [1.0.1] - 2026-12-10
 
 ### Added

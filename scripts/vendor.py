@@ -84,6 +84,7 @@ class Vendor:
         candidate = self.kit
         for part in kind_path.parts:
             candidate = candidate / part
+            # Reject every symlinked component (even inside the kit); the kit ships no symlinks.
             if candidate.is_symlink():
                 return None
         source = candidate.resolve()

@@ -56,7 +56,8 @@ class VendorPathContainmentTest(unittest.TestCase):
     def test_rejects_absolute_paths(self) -> None:
         css = self.repo / "src" / "abs.css"
         css.parent.mkdir(parents=True)
-        original = f"/*! pick-your-ai-brand-kit v0.1.0 | {self.outside} | MIT */\n"
+        bad = "/" + self.outside.relative_to(self.outside.anchor).as_posix()
+        original = f"/*! pick-your-ai-brand-kit v0.1.0 | {bad} | MIT */\n"
         css.write_text(original, encoding="utf-8")
 
         updater, err = self._run_update_and_capture_stderr()
